@@ -21,11 +21,12 @@
 #include <config.h>
 #endif
 
+#include "main.h"
+
 // include Windows headers first because they are picky about the inclusion order
 #include <winsock2.h> // include before windows.h
 #include <windows.h>
 
-#include "main.h"
 
 #include "debug.h"
 #include "explorercommandfactory.h"
@@ -41,14 +42,28 @@
    is an in-process server DLL.  */
 
 /* The instance of this DLL.  */
-HINSTANCE gpgex_server::instance;
+HINSTANCE gpgex_server::instance = nullptr;
 
 /* The number of references to this component.  */
-LONG gpgex_server::refcount;
+long gpgex_server::refcount = 0;
 
 /* The name of the UI-server or NULL if not known.  */
 const char *gpgex_server::ui_server;
 
+// static
+void
+gpgex_server::add_ref ()
+{
+  InterlockedIncrement (&refcount);
+}
+
+
+// static
+void
+gpgex_server::release ()
+{
+  InterlockedDecrement (&refcount);
+}
 
 
 /** Get the Gpg4win Install directory.

@@ -21,13 +21,13 @@
 #ifndef MAIN_H
 #define MAIN_H	1
 
-#include <windows.h>
+#include <windef.h>
 
 
 /* We use a class just for namespace cleanliness.  */
 class gpgex_server
 {
- public:
+public:
   /* The instance of this DLL.  */
   static HINSTANCE instance;
 
@@ -37,26 +37,15 @@ class gpgex_server
      DllCanUnloadNow.  */
 
   /* The number of references to this component.  */
-  static LONG refcount;
+  static long refcount;
 
   static const char *ui_server;
 
   /* Acquire a reference to the server component.  */
-  static inline ULONG
-    add_ref (void)
-  {
-    return InterlockedIncrement (&refcount);
-  }
-
+  static void add_ref ();
 
   /* Release a reference to the server component.  */
-  static inline ULONG
-    release (void)
-  {
-    return InterlockedDecrement (&refcount);
-  }
-
-
+  static void release ();
 };
 
 
