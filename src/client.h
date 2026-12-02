@@ -34,7 +34,7 @@ class client_t
  private:
   HWND window;
 
-  void call_assuan (const char *cmd, vector<string> &filenames);
+  void call_assuan (const char *cmd, const vector<string> &filenames);
 
  public:
   client_t (HWND window_handle)
@@ -42,15 +42,15 @@ class client_t
   {
   }
 
-  void decrypt_verify (vector<string> &filenames);
-  void decrypt (vector<string> &filenames);
-  void verify (vector<string> &filenames);
-  void sign_encrypt (vector<string> &filenames);
-  void encrypt (vector<string> &filenames);
-  void sign (vector<string> &filenames);
-  void import (vector<string> &filenames);
-  void create_checksums (vector<string> &filenames);
-  void verify_checksums (vector<string> &filenames);
+  void decrypt_verify (const vector<string> &filenames);
+  void decrypt (const vector<string> &filenames);
+  void verify (const vector<string> &filenames);
+  void sign_encrypt (const vector<string> &filenames);
+  void encrypt (const vector<string> &filenames);
+  void sign (const vector<string> &filenames);
+  void import (const vector<string> &filenames);
+  void create_checksums (const vector<string> &filenames);
+  void verify_checksums (const vector<string> &filenames);
 };
 
 #endif	/* ! CLIENT_H */

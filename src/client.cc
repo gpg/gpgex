@@ -476,7 +476,7 @@ call_assuan_async (LPVOID arg)
 }
 
 void
-client_t::call_assuan (const char *cmd, vector<string> &filenames)
+client_t::call_assuan (const char *cmd, const vector<string> &filenames)
 {
   TRACE_BEG (DEBUG_ASSUAN, "client_t::call_assuan", cmd);
   async_arg_t * args = new async_arg_t;
@@ -498,63 +498,63 @@ client_t::call_assuan (const char *cmd, vector<string> &filenames)
 
 
 void
-client_t::decrypt_verify (vector<string> &filenames)
+client_t::decrypt_verify (const vector<string> &filenames)
 {
   this->call_assuan ("DECRYPT_VERIFY_FILES", filenames);
 }
 
 
 void
-client_t::verify (vector<string> &filenames)
+client_t::verify (const vector<string> &filenames)
 {
   this->call_assuan ("VERIFY_FILES", filenames);
 }
 
 
 void
-client_t::decrypt (vector<string> &filenames)
+client_t::decrypt (const vector<string> &filenames)
 {
   this->call_assuan ("DECRYPT_FILES", filenames);
 }
 
 
 void
-client_t::sign_encrypt (vector<string> &filenames)
+client_t::sign_encrypt (const vector<string> &filenames)
 {
   this->call_assuan ("ENCRYPT_SIGN_FILES", filenames);
 }
 
 
 void
-client_t::encrypt (vector<string> &filenames)
+client_t::encrypt (const vector<string> &filenames)
 {
   this->call_assuan ("ENCRYPT_FILES", filenames);
 }
 
 
 void
-client_t::sign (vector<string> &filenames)
+client_t::sign (const vector<string> &filenames)
 {
   this->call_assuan ("SIGN_FILES", filenames);
 }
 
 
 void
-client_t::import (vector<string> &filenames)
+client_t::import (const vector<string> &filenames)
 {
   this->call_assuan ("IMPORT_FILES", filenames);
 }
 
 
 void
-client_t::create_checksums (vector<string> &filenames)
+client_t::create_checksums (const vector<string> &filenames)
 {
   this->call_assuan ("CHECKSUM_CREATE_FILES", filenames);
 }
 
 
 void
-client_t::verify_checksums (vector<string> &filenames)
+client_t::verify_checksums (const vector<string> &filenames)
 {
   this->call_assuan ("CHECKSUM_VERIFY_FILES", filenames);
 }
