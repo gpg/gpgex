@@ -24,6 +24,7 @@
 
 #include "explorercommandfactory.h"
 
+#include "debug.h"
 #include "explorercommand.h"
 #include "main.h"
 

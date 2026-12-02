@@ -34,6 +34,7 @@ using std::string;
 
 #include <assuan.h>
 
+#include "debug.h"
 #include "main.h"
 #include "exechelp.h"
 

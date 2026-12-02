@@ -27,6 +27,7 @@
 
 #include "main.h"
 
+#include "debug.h"
 #include "explorercommandfactory.h"
 #include "guid.h"
 

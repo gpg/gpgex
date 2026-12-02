@@ -46,6 +46,11 @@ extern FILE *debug_file;
 
 #define STRINGIFY(v) #v
 
+#define GUID_FMT "{%08lX-%04hX-%04hX-%02hhX%02hhX-%02hhX%02hhX%02hhX%02hhX%02hhX%02hhX}"
+#define GUID_ARG(x) (x).Data1, (x).Data2, (x).Data3, (x).Data4[0], \
+    (x).Data4[1], (x).Data4[2], (x).Data4[3], (x).Data4[4],	   \
+    (x).Data4[5], (x).Data4[6], (x).Data4[7]
+
 /* Log the formatted string FORMAT in categories FLAGS.  */
 void _gpgex_debug (unsigned int flags, const char *format, ...);
 
