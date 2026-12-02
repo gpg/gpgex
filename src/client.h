@@ -42,15 +42,7 @@ class client_t
   {
   }
 
-  void decrypt_verify (const vector<string> &filenames);
-  void decrypt (const vector<string> &filenames);
-  void verify (const vector<string> &filenames);
   void sign_encrypt (const vector<string> &filenames);
-  void encrypt (const vector<string> &filenames);
-  void sign (const vector<string> &filenames);
-  void import (const vector<string> &filenames);
-  void create_checksums (const vector<string> &filenames);
-  void verify_checksums (const vector<string> &filenames);
 };
 
 #endif	/* ! CLIENT_H */

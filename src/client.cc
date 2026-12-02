@@ -498,63 +498,7 @@ client_t::call_assuan (const char *cmd, const vector<string> &filenames)
 
 
 void
-client_t::decrypt_verify (const vector<string> &filenames)
-{
-  this->call_assuan ("DECRYPT_VERIFY_FILES", filenames);
-}
-
-
-void
-client_t::verify (const vector<string> &filenames)
-{
-  this->call_assuan ("VERIFY_FILES", filenames);
-}
-
-
-void
-client_t::decrypt (const vector<string> &filenames)
-{
-  this->call_assuan ("DECRYPT_FILES", filenames);
-}
-
-
-void
 client_t::sign_encrypt (const vector<string> &filenames)
 {
   this->call_assuan ("ENCRYPT_SIGN_FILES", filenames);
-}
-
-
-void
-client_t::encrypt (const vector<string> &filenames)
-{
-  this->call_assuan ("ENCRYPT_FILES", filenames);
-}
-
-
-void
-client_t::sign (const vector<string> &filenames)
-{
-  this->call_assuan ("SIGN_FILES", filenames);
-}
-
-
-void
-client_t::import (const vector<string> &filenames)
-{
-  this->call_assuan ("IMPORT_FILES", filenames);
-}
-
-
-void
-client_t::create_checksums (const vector<string> &filenames)
-{
-  this->call_assuan ("CHECKSUM_CREATE_FILES", filenames);
-}
-
-
-void
-client_t::verify_checksums (const vector<string> &filenames)
-{
-  this->call_assuan ("CHECKSUM_VERIFY_FILES", filenames);
 }
