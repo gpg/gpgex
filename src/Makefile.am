@@ -24,7 +24,7 @@ nodist_gpgex_SOURCES = versioninfo.rc gpgex.manifest
 gpgex_SOURCES = 				\
 	gpgex.def				\
 	exechelp.h exechelp.c			\
-	guid.h							\
+	guid.h i18n.h						\
 	explorercommandfactory.h explorercommandfactory.cc	\
 	explorercommand.h explorercommand.cc			\
 	client.h client.cc			\

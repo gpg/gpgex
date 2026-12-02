@@ -26,6 +26,7 @@
 
 #include "client.h"
 #include "debug.h"
+#include "i18n.h"
 #include "guid.h"
 #include "main.h"
 
