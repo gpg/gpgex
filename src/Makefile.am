@@ -32,6 +32,7 @@ gpgex_SOURCES = 				\
 	client.h client.cc			\
 	main.h debug.h main.cc				\
 	resource.h \
+	microsoft_shellhelpers.h \
 	$(ICONS)
 
 if HAVE_W64_SYSTEM
