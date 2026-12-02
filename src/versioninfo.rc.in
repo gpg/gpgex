@@ -14,8 +14,6 @@
 
 #line __LINE__ "versioninfo.rc.in"
 
-#include "resource.h"
-
 #include <afxres.h>
 
 1 ICON "./gnupg.ico"
@@ -72,9 +70,3 @@ or (at your option) any later version.\0"
  * hints to fix this are welcome.
  */
 /* ISOLATIONAWARE_MANIFEST_RESOURCE_ID RT_MANIFEST "gpgex.manifest" */
-
-
-/*
- * Our bitmaps.
- */
-IDI_ICON_16     RCDATA               "icon-16.png"

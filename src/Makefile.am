@@ -20,8 +20,6 @@ EXEEXT = .dll
 AM_CFLAGS = $(LIBASSUAN_CFLAGS) $(GPG_ERROR_CFLAGS) -shared
 AM_CXXFLAGS = $(LIBASSUAN_CFLAGS) $(GPG_ERROR_CFLAGS) -shared -std=c++17
 
-ICONS = icon-16.png
-
 nodist_gpgex_SOURCES = versioninfo.rc gpgex.manifest
 gpgex_SOURCES = 				\
 	gpgex.def				\
@@ -31,9 +29,7 @@ gpgex_SOURCES = 				\
 	explorercommand.h explorercommand.cc			\
 	client.h client.cc			\
 	main.h debug.h main.cc				\
-	resource.h \
-	microsoft_shellhelpers.h \
-	$(ICONS)
+	microsoft_shellhelpers.h
 
 if HAVE_W64_SYSTEM
 libgpg-error.a:
