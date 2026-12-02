@@ -100,6 +100,10 @@ AC_CHECK_TOOL(AR, ar, :)
 AC_CHECK_TOOL(DLLTOOL, dlltool, :)
 AC_CHECK_TOOL(WINDRES, windres, :)
 
+AC_ARG_ENABLE(dist-only,
+              AC_HELP_STRING([--enable-dist-only],
+                             [Configure for packaging only]),
+              dist_only=$enableval)
 
 have_dosish_system=no
 have_w32_system=no
@@ -117,15 +121,17 @@ case "${host}" in
         BUILD_CPU_ARCH=x86
         ;;
     *)
-    AC_MSG_ERROR([[
+        if test "$dist_only" != yes ; then
+            AC_MSG_ERROR([[
 ***
-*** This software my only be build for W32 systems.  Use
+*** This software may only be build for W32 systems.  Use
 ***     ./autogen.sh --build-w32
 *** or
 ***     ./autogen.sh --build-w64
 *** to prepare it for such a build.
 ***]])
-       ;;
+        fi
+        ;;
 esac
 
 # We need the CPU architecture for the manifest file.
@@ -308,3 +314,13 @@ po/Makefile.in
 m4/Makefile
 ])
 AC_OUTPUT
+
+if test "$dist_only" = yes ; then
+    AC_MSG_NOTICE([[
+***
+*** This software has been configured for packaging only, i.e.
+*** you may now run
+***     make dist
+*** etc.
+***]])
+fi
