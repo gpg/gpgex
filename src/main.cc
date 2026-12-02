@@ -235,7 +235,7 @@ _gpgex_debug (unsigned int flags, const char *format, ...)
 
 
 /* Entry point called by DLL loader.  */
-STDAPI
+STDAPI_(BOOL)
 DllMain (HINSTANCE hinst, DWORD reason, LPVOID reserved)
 {
   if (reason == DLL_PROCESS_ATTACH)
