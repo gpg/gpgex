@@ -1,4 +1,4 @@
-/* gpgex-class.cc - gpgex component class implementation
+/* explorercommandfactory.h - ExplorerCommand factory declaration
    Copyright (C) 2007 g10 Code GmbH
 
    This file is part of GpgEX.
@@ -18,16 +18,35 @@
    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
    02110-1301, USA.  */
 
-#if HAVE_CONFIG_H
-#include <config.h>
-#endif
+#ifndef EXPLORERCOMMANDFACTORY_H
+#define EXPLORERCOMMANDFACTORY_H
 
-#include <windows.h>
+#include <unknwn.h>
 
-#include "main.h"
 
-#include "gpgex-class.h"
+/* Our class factory.  */
+class ExplorerCommandFactory : public IClassFactory
+{
+public:
+  ExplorerCommandFactory();
+private:
+  virtual ~ExplorerCommandFactory();
 
-
-/* The class ID in a form that can be used by certain interfaces.  */
-CLSID CLSID_gpgex = CLSID_GPGEX;
+public:
+  static ExplorerCommandFactory *instance();
+
+  // IUnknown
+  IFACEMETHOD(QueryInterface) (REFIID riid, void **ppv) override;
+  IFACEMETHOD_(ULONG, AddRef) () override;
+  IFACEMETHOD_(ULONG, Release) () override;
+
+  // IClassFactory
+  IFACEMETHOD(CreateInstance) (LPUNKNOWN punkOuter, REFIID iid,
+                               void **ppv) override;
+  IFACEMETHOD(LockServer) (BOOL fLock) override;
+
+private:
+    long _refcount = 1;
+};
+
+#endif	/* ! EXPLORERCOMMANDFACTORY_H */

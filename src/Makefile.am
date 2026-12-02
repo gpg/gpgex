@@ -26,9 +26,9 @@ nodist_gpgex_SOURCES = versioninfo.rc gpgex.manifest
 gpgex_SOURCES = 				\
 	gpgex.def				\
 	exechelp.h exechelp.c			\
-	gpgex-class.h gpgex-class.cc		\
-	gpgex-factory.h gpgex-factory.cc	\
-	gpgex.h gpgex.cc			\
+	guid.h							\
+	explorercommandfactory.h explorercommandfactory.cc	\
+	explorercommand.h explorercommand.cc			\
 	client.h client.cc			\
 	main.h debug.h main.cc				\
 	resource.h \
@@ -69,7 +69,7 @@ gpgex_LDFLAGS = -static-libgcc -static-libstdc++ -static -lpthread
 # We need -loleaut32 for start_help() in gpgex.cc.
 gpgex_LDADD = $(srcdir)/gpgex.def -L . \
 	-lshell32 -lgdi32 -lole32 -luuid -lgdiplus \
-	./libassuan.a ./libgpg-error.a -lws2_32 -loleaut32
+	./libassuan.a ./libgpg-error.a -lws2_32 -loleaut32 -lshlwapi
 
 .rc.o:
 	$(WINDRES) -I $(srcdir) -I . `test -f '$<' || echo '$(srcdir)/'`$< $@

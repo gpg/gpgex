@@ -21,18 +21,19 @@
 #include <config.h>
 #endif
 
-#include <stdarg.h>
-#include <stdio.h>
-#include <winsock2.h>
+// include Windows headers first because they are picky about the inclusion order
+#include <winsock2.h> // include before windows.h
 #include <windows.h>
-#include <shlobj.h>
 
-#include <gpg-error.h>
-#include <assuan.h>
-
-#include "gpgex-class.h"
-#include "gpgex-factory.h"
 #include "main.h"
+
+#include "explorercommandfactory.h"
+#include "guid.h"
+
+#include <assuan.h>
+#include <gpg-error.h>
+
+#include <new> // std::nothrow
 
 
 /* This is the main part of the COM server component.  The component
@@ -307,14 +308,22 @@ DllGetClassObject (REFCLSID rclsid, REFIID riid, LPVOID *ppv)
 		"rclsid=" GUID_FMT ", riid=" GUID_FMT,
 		GUID_ARG (rclsid), GUID_ARG (riid));
 
-  if (rclsid == CLSID_gpgex)
-    {
-      HRESULT err = gpgex_factory.QueryInterface (riid, ppv);
-      return TRACE_RES (err);
-    }
-
   /* Be nice to broken software.  */
   *ppv = NULL;
+
+  if (rclsid == CLSID_ExplorerCommand)
+    {
+      ExplorerCommandFactory *factory = new (std::nothrow) ExplorerCommandFactory;
+      if (!factory)
+        {
+          return TRACE_RES (E_OUTOFMEMORY);
+        }
+
+      HRESULT result = factory->QueryInterface (riid, ppv);
+      factory->Release();
+
+      return TRACE_RES (result);
+    }
 
   return TRACE_RES (CLASS_E_CLASSNOTAVAILABLE);
 }

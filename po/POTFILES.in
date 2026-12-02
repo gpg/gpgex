@@ -1,3 +1,3 @@
 src/main.cc
 src/client.cc
-src/gpgex.cc
+src/explorercommand.cc

@@ -429,7 +429,7 @@ call_assuan_async (LPVOID arg)
     /* Set the input files.  We don't specify the output files.  */
     for (unsigned int i = 0; i < filenames.size (); i++)
       {
-        msg = "FILE " + escape (filenames[i]);
+        msg = "FILEUTF8 " + escape (filenames[i]);
 
         (void) TRACE_LOG1 ("sending cmd: %s", msg.c_str ());
 

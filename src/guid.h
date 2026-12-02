@@ -1,5 +1,5 @@
-/* gpgex-class.h - gpgex prototypes
-   Copyright (C) 2007 g10 Code GmbH
+/* guid.h - Defines the CLSID of the explorer command
+   Copyright (C) 2026 g10 Code GmbH
 
    This file is part of GpgEX.
 
@@ -18,23 +18,23 @@
    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
    02110-1301, USA.  */
 
-#ifndef GPGEX_CLASS_H
-#define GPGEX_CLASS_H	1
+// This header does explicitly NOT have a guard against multiple inclusion!
+// See documentation of DEFINE_GUID for the reasons.
 
-#include <windows.h>
+// include guiddef.h with INITGUID defined so that DEFINE_GUID defines the
+// variables as EXTERN "C"
+#ifndef INITGUID
+#define INITGUID
+#include <guiddef.h>
+#undef INITGUID
+#else
+#include <guiddef.h>
+#endif
 
-
+
 /* We need our own COM class, because the COM class identifier (an
    UUID) is what is used to register the server component with the
    Windows Explorer Shell.  The shell will then reference the
    extension by this CLSID.  */
-#define CLSID_GPGEX_STR "CCD955E4-5C16-4A33-AFDA-A8947A94946B"
-#define CLSID_GPGEX { 0xccd955e4, 0x5c16, 0x4a33,		\
-      { 0xaf, 0xda, 0xa8, 0x94, 0x7a, 0x94, 0x94, 0x6b } };
-
-/* The class ID in a form that can be used by certain interfaces.  */
-extern CLSID CLSID_gpgex;
-
-
-
-#endif	/* ! GPGEX_CLASS_H */
+DEFINE_GUID(CLSID_ExplorerCommand, 0x8bd262a6, 0xe7ae, 0x4361,
+            0x97, 0xa9, 0x0b, 0x57, 0xaf, 0xf9, 0x2c, 0x62);
