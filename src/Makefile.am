@@ -58,14 +58,12 @@ endif
 clean-local:
 	rm -f libgpg-error.a libassuan.a
 
-#gpgex_LDADD = $(srcdir)/gpgex.def		\
-#	-L . -lshell32  -lcomdlg32 -ladvapi32
-
 gpgex_LDFLAGS = -static-libgcc -static-libstdc++ -static -lpthread
-# We need -loleaut32 for start_help() in gpgex.cc.
+# -lole32 is needed for CoTaskMemFree
+# -lshlwapi is needed for QISearch
 gpgex_LDADD = $(srcdir)/gpgex.def -L . \
-	-lshell32 -lgdi32 -lole32 -luuid -lgdiplus \
-	./libassuan.a ./libgpg-error.a -lws2_32 -loleaut32 -lshlwapi
+	-lole32 -lshlwapi \
+	./libassuan.a ./libgpg-error.a -lws2_32
 
 .rc.o:
 	$(WINDRES) -I $(srcdir) -I . `test -f '$<' || echo '$(srcdir)/'`$< $@
