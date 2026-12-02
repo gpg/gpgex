@@ -294,34 +294,6 @@ DllCanUnloadNow (void)
 }
 
 
-/* Registry handling.  The DLL is registered with regsvr32.exe.  */
-
-/* Register the DLL.  */
-STDAPI
-DllRegisterServer (void)
-{
-  gpgex_class::init ();
-
-  /* Notify the shell about the change.  */
-  SHChangeNotify (SHCNE_ASSOCCHANGED, SHCNF_IDLIST, NULL, NULL);
-
-  return S_OK;
-}
-
-
-/* Unregister the DLL.  */
-STDAPI
-DllUnregisterServer (void)
-{
-  gpgex_class::deinit ();
-
-  /* Notify the shell about the change.  */
-  SHChangeNotify (SHCNE_ASSOCCHANGED, SHCNF_IDLIST, NULL, NULL);
-
-  return S_OK;
-}
-
-
 /* Acquire a reference for the class factory of object class RCLSID
    with the interface RIID (typically IID_IClassFactory) and return it
    in PPVOUT.  Typically called by CoGetClassObject for in-process

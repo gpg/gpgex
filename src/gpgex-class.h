@@ -35,18 +35,6 @@
 /* The class ID in a form that can be used by certain interfaces.  */
 extern CLSID CLSID_gpgex;
 
-/* We do not use custom interfaces.  This also spares us from
-   implementing and registering a proxy/stub DLL.  */
 
-
-class gpgex_class
-{
- public:
-  /* Unregister the GpgEX component.  */
-  static void init (void);
-
-  /* Unregister the GpgEX component.  */
-  static void deinit (void);
-};
 
 #endif	/* ! GPGEX_CLASS_H */
