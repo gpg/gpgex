@@ -1,5 +1,5 @@
 LIBRARY      "gpgex"
-DESCRIPTION  'GpgEX - GPG Shell Extensions'
+DESCRIPTION  'GpgEX - GnuPG Shell Extensions'
 
 EXPORTS
     DllMain = DllMain@12			@1	PRIVATE
