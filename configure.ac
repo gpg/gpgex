@@ -170,6 +170,27 @@ if test "$gpa_only" = yes ; then
              [Define to use only GPA as UI-server])
 fi
 
+# Allow using a custom icon for gpgex.dll
+AC_ARG_WITH([custom-icon],
+    AS_HELP_STRING([--with-custom-icon=PATH],
+                   [use a custom icon for gpgex.dll]),
+    [if test "$withval" = yes; then
+        AC_MSG_ERROR([--with-custom-icon was given without path])
+     elif test "$withval" != no; then
+        GPGEX_ICON="$withval"
+     fi],
+    [])
+
+if test -n "$GPGEX_ICON" ; then
+    if test ! -f "$GPGEX_ICON"; then
+        AC_MSG_ERROR([custom icon "$GPGEX_ICON" not found])
+    fi
+else
+    # use the default icon located next to the versioninfo.rc file
+    GPGEX_ICON="./gnupg.ico"
+fi
+AC_SUBST(GPGEX_ICON)
+
 
 #
 # Checks for libraries.

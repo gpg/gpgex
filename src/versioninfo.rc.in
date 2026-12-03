@@ -16,7 +16,7 @@
 
 #include <afxres.h>
 
-1 ICON "./gnupg.ico"
+1 ICON "@GPGEX_ICON@"
 
 1 VERSIONINFO
   FILEVERSION @BUILD_FILEVERSION@
